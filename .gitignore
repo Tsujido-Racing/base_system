@@ -1,0 +1,20 @@
+# Firebase設定（機密情報を含む可能性があるため）
+firebase-config.js
+
+# 実際の設定値は環境変数や別ファイルで管理することを推奨
+# このファイルはテンプレートとして残しておきます
+
+# OS関連
+.DS_Store
+Thumbs.db
+
+# エディタ関連
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ログ
+*.log
+

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <title>管理システム</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Firebase SDK -->
+    <script type="module" src="firebase-config.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>管理システム</h1>
+            <nav class="tabs">
+                <button class="tab-btn active" data-tab="orders">受注品管理</button>
+                <button class="tab-btn" data-tab="purchases">発注品管理</button>
+                <button class="tab-btn" data-tab="payments">支払い待ちリスト</button>
+            </nav>
+        </header>
+
+        <!-- 受注品管理タブ -->
+        <div id="orders-tab" class="tab-content active">
+            <div class="section-header">
+                <h2>受注品管理</h2>
+                <button class="btn btn-primary" onclick="openOrderModal()">新規登録</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="order-search" placeholder="検索..." onkeyup="searchOrders()">
+            </div>
+            <div class="table-container">
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>発注者</th>
+                            <th>品名</th>
+                            <th>パーツリスト</th>
+                            <th>見積書</th>
+                            <th>納期</th>
+                            <th>計測日</th>
+                            <th>カップリング予定日</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orders-tbody">
+                        <!-- データはJavaScriptで動的に追加 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 発注品管理タブ -->
+        <div id="purchases-tab" class="tab-content">
+            <div class="section-header">
+                <h2>発注品管理</h2>
+                <button class="btn btn-primary" onclick="openPurchaseModal()">新規登録</button>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="purchase-search" placeholder="検索..." onkeyup="searchPurchases()">
+            </div>
+            <div class="table-container">
+                <table id="purchases-table">
+                    <thead>
+                        <tr>
+                            <th>品名</th>
+                            <th>発注日</th>
+                            <th>納品予定日</th>
+                            <th>状況</th>
+                            <th>関連注文</th>
+                            <th>支払い必要</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="purchases-tbody">
+                        <!-- データはJavaScriptで動的に追加 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- 支払い待ちリストタブ -->
+        <div id="payments-tab" class="tab-content">
+            <div class="section-header">
+                <h2>支払い待ちリスト</h2>
+                <button class="btn btn-secondary" onclick="refreshPaymentList()">更新</button>
+            </div>
+            <div class="table-container">
+                <table id="payments-table">
+                    <thead>
+                        <tr>
+                            <th>品名</th>
+                            <th>発注日</th>
+                            <th>納品予定日</th>
+                            <th>状況</th>
+                            <th>関連注文</th>
+                            <th>請求書</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="payments-tbody">
+                        <!-- データはJavaScriptで動的に追加 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- 受注品登録/編集モーダル -->
+    <div id="order-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeOrderModal()">&times;</span>
+            <h2 id="order-modal-title">受注品登録</h2>
+            <form id="order-form">
+                <input type="hidden" id="order-id">
+                <div class="form-group">
+                    <label>発注者 *</label>
+                    <input type="text" id="order-customer" required>
+                </div>
+                <div class="form-group">
+                    <label>品名 *</label>
+                    <input type="text" id="order-name" required>
+                </div>
+                <div class="form-group">
+                    <label>パーツリストURL</label>
+                    <input type="url" id="order-parts-list" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>見積書URL</label>
+                    <input type="url" id="order-quote" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>納期</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="date" id="order-deadline" style="flex: 1;">
+                        <label style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                            <input type="checkbox" id="order-deadline-undefined" onchange="toggleDateInput('order-deadline', this.checked)"> 未定
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>計測日</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="date" id="order-measurement-date" style="flex: 1;">
+                        <label style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                            <input type="checkbox" id="order-measurement-date-undefined" onchange="toggleDateInput('order-measurement-date', this.checked)"> 未定
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>カップリング予定日</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="date" id="order-coupling-date" style="flex: 1;">
+                        <label style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                            <input type="checkbox" id="order-coupling-date-undefined" onchange="toggleDateInput('order-coupling-date', this.checked)"> 未定
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>備考</label>
+                    <textarea id="order-notes" rows="3" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; font-family: inherit;"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeOrderModal()">キャンセル</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- 発注品登録/編集モーダル -->
+    <div id="purchase-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePurchaseModal()">&times;</span>
+            <h2 id="purchase-modal-title">発注品登録</h2>
+            <form id="purchase-form">
+                <input type="hidden" id="purchase-id">
+                <div class="form-group">
+                    <label>品名 *</label>
+                    <input type="text" id="purchase-name" required>
+                </div>
+                <div class="form-group">
+                    <label>発注日</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="date" id="purchase-order-date" style="flex: 1;">
+                        <label style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                            <input type="checkbox" id="purchase-order-date-undefined" onchange="toggleDateInput('purchase-order-date', this.checked)"> 未定
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>納品予定日</label>
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <input type="date" id="purchase-delivery-date" style="flex: 1;">
+                        <label style="display: flex; align-items: center; gap: 5px; white-space: nowrap;">
+                            <input type="checkbox" id="purchase-delivery-date-undefined" onchange="toggleDateInput('purchase-delivery-date', this.checked)"> 未定
+                        </label>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>状況 *</label>
+                    <select id="purchase-status" required>
+                        <option value="発注前">発注前</option>
+                        <option value="支払い待ち">支払い待ち</option>
+                        <option value="注文確定待ち">注文確定待ち</option>
+                        <option value="発注済">発注済</option>
+                        <option value="納品済">納品済</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>関連注文</label>
+                    <select id="purchase-related-order">
+                        <option value="">選択してください</option>
+                        <!-- オプションはJavaScriptで動的に追加 -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="purchase-payment-required"> 支払い必要
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>請求書PDF URL</label>
+                    <input type="url" id="purchase-invoice-url" placeholder="https://...">
+                </div>
+                <div class="form-group">
+                    <label>備考</label>
+                    <textarea id="purchase-notes" rows="3" style="width: 100%; padding: 10px; border: 2px solid #ddd; border-radius: 5px; font-size: 1em; font-family: inherit;"></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closePurchaseModal()">キャンセル</button>
+                    <button type="submit" class="btn btn-primary">保存</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
+</html>
+

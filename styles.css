@@ -1,0 +1,591 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #FFFFFF;
+    color: #333;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* iOSでのタッチ操作を改善 */
+* {
+    -webkit-tap-highlight-color: transparent;
+}
+
+.container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+header {
+    background: #FFFFFF;
+    color: #003366;
+    padding: 30px;
+    border-bottom: 2px solid #0066CC;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+header h1 {
+    font-size: 2.5em;
+    margin-bottom: 20px;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    padding: 12px 24px;
+    background: #FFFFFF;
+    border: 2px solid #E0E0E0;
+    color: #333;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+    background: #F5F5F5;
+    border-color: #0066CC;
+    color: #0066CC;
+    transform: translateY(-2px);
+}
+
+.tab-btn.active {
+    background: #0066CC;
+    color: #FFFFFF;
+    border-color: #0066CC;
+}
+
+.tab-content {
+    display: none;
+    background: white;
+    padding: 30px;
+    border-radius: 5px;
+    border: 1px solid #E0E0E0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-header h2 {
+    color: #003366;
+    font-size: 1.8em;
+}
+
+.search-bar {
+    margin-bottom: 20px;
+}
+
+.search-bar input {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+}
+
+.search-bar input:focus {
+    outline: none;
+    border-color: #0066CC;
+}
+
+.table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+thead {
+    background: #0066CC;
+    color: white;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+}
+
+tbody tr {
+    transition: background-color 0.2s;
+}
+
+tbody tr:hover {
+    background-color: #E3F2FD;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: #0066CC;
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #0052A3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 102, 204, 0.3);
+}
+
+.btn-secondary {
+    background: #FFFFFF;
+    color: #0066CC;
+    border: 2px solid #0066CC;
+}
+
+.btn-secondary:hover {
+    background: #E3F2FD;
+    transform: translateY(-2px);
+}
+
+.btn-danger {
+    background: #dc3545;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.9em;
+}
+
+.btn-danger:hover {
+    background: #c82333;
+}
+
+.btn-edit {
+    background: #28a745;
+    color: white;
+    padding: 6px 12px;
+    font-size: 0.9em;
+    margin-right: 5px;
+}
+
+.btn-edit:hover {
+    background: #218838;
+}
+
+.status-badge {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 500;
+}
+
+.status-発注前 {
+    background: #ffc107;
+    color: #000;
+}
+
+.status-支払い待ち {
+    background: #FF9800;
+    color: white;
+}
+
+.status-注文確定待ち {
+    background: #1E88E5;
+    color: white;
+}
+
+/* 後方互換性のため、旧「待ち」も対応 */
+.status-待ち {
+    background: #1E88E5;
+    color: white;
+}
+
+.status-発注済 {
+    background: #0066CC;
+    color: white;
+}
+
+.status-納品済 {
+    background: #28a745;
+    color: white;
+}
+
+.link {
+    color: #0066CC;
+    text-decoration: none;
+}
+
+.link:hover {
+    color: #0052A3;
+    text-decoration: underline;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    animation: fadeIn 0.3s;
+}
+
+.modal.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.modal-content {
+    background-color: white;
+    padding: 30px;
+    border-radius: 10px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    position: relative;
+    animation: slideDown 0.3s;
+}
+
+@keyframes slideDown {
+    from {
+        transform: translateY(-50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close {
+    position: absolute;
+    right: 20px;
+    top: 20px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #aaa;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.close:hover {
+    color: #0066CC;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #333;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #ddd;
+    border-radius: 5px;
+    font-size: 1em;
+    transition: border-color 0.3s;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #0066CC;
+}
+
+.form-group input[type="checkbox"] {
+    width: auto;
+    margin-right: 8px;
+}
+
+.form-group input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 30px;
+}
+
+.empty-state {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+}
+
+.empty-state p {
+    font-size: 1.2em;
+}
+
+/* タブレット向け */
+@media (max-width: 1024px) {
+    .container {
+        padding: 15px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 2em;
+    }
+
+    .tab-content {
+        padding: 20px;
+    }
+}
+
+/* モバイル向け（iPhone含む） */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+    }
+
+    header {
+        padding: 15px;
+        border-radius: 0;
+        margin-bottom: 15px;
+    }
+
+    header h1 {
+        font-size: 1.5em;
+        margin-bottom: 15px;
+    }
+
+    .tabs {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .tab-btn {
+        padding: 12px 16px;
+        font-size: 0.95em;
+        width: 100%;
+        text-align: center;
+    }
+
+    .tab-content {
+        padding: 15px;
+        border-radius: 0;
+        border: none;
+    }
+
+    .section-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .section-header h2 {
+        font-size: 1.4em;
+    }
+
+    .section-header .btn {
+        width: 100%;
+    }
+
+    /* テーブルを横スクロール可能に */
+    .table-container {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        margin: 0 -15px;
+        padding: 0 15px;
+    }
+
+    table {
+        font-size: 0.85em;
+        min-width: 800px;
+    }
+
+    th, td {
+        padding: 8px 6px;
+        white-space: nowrap;
+    }
+
+    th {
+        font-size: 0.9em;
+    }
+
+    /* ボタンの調整 */
+    .btn {
+        padding: 10px 16px;
+        font-size: 0.9em;
+    }
+
+    .btn-edit,
+    .btn-danger {
+        padding: 6px 10px;
+        font-size: 0.85em;
+        margin: 2px;
+    }
+
+    /* 検索バー */
+    .search-bar {
+        margin-bottom: 15px;
+    }
+
+    .search-bar input {
+        padding: 10px;
+        font-size: 16px; /* iOSでズームを防ぐ */
+    }
+
+    /* モーダル */
+    .modal-content {
+        padding: 20px 15px;
+        width: 95%;
+        max-height: 90vh;
+        margin: 10px;
+    }
+
+    .close {
+        right: 15px;
+        top: 15px;
+        font-size: 24px;
+    }
+
+    /* フォーム */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-group label {
+        font-size: 0.95em;
+        margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+        padding: 12px;
+        font-size: 16px; /* iOSでズームを防ぐ */
+        border-width: 1px;
+    }
+
+    .form-group input[type="date"] {
+        font-size: 16px; /* iOSでズームを防ぐ */
+    }
+
+    /* 日付未定チェックボックスのレイアウト */
+    .form-group > div[style*="display: flex"] {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .form-group > div > label {
+        width: 100%;
+        white-space: normal;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .form-actions .btn {
+        width: 100%;
+    }
+
+    /* ステータスバッジ */
+    .status-badge {
+        padding: 4px 10px;
+        font-size: 0.8em;
+    }
+
+    /* 空の状態 */
+    .empty-state {
+        padding: 30px 20px;
+    }
+
+    .empty-state p {
+        font-size: 1em;
+    }
+}
+
+/* 小さいスマートフォン向け */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.3em;
+    }
+
+    .section-header h2 {
+        font-size: 1.2em;
+    }
+
+    table {
+        font-size: 0.8em;
+        min-width: 700px;
+    }
+
+    th, td {
+        padding: 6px 4px;
+    }
+
+    .modal-content {
+        padding: 15px 10px;
+        width: 98%;
+    }
+
+    .btn {
+        padding: 10px 14px;
+        font-size: 0.85em;
+    }
+}
+
