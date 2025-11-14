@@ -1,8 +1,5 @@
-# Firebase設定（機密情報を含む可能性があるため）
-firebase-config.js
-
-# 実際の設定値は環境変数や別ファイルで管理することを推奨
-# このファイルはテンプレートとして残しておきます
+# Firebase設定テンプレート（実際の設定ファイルはGitに含める）
+# firebase-config.example.js はテンプレートとして残します
 
 # OS関連
 .DS_Store
